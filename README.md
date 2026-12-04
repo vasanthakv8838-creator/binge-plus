@@ -1,56 +1,76 @@
-# Binge+
+# Binge+ — TV interface recreation
 
-A community-built, Binge+-inspired entertainment hub and TV interface project.
+An independent, open-source starter project inspired by the *experience category* of Tata Play Binge+: a TV-first launcher for discovery, live-TV entry points, and streaming-service shortcuts.
 
-> This repository is an independent project and is not affiliated with or endorsed by Tata Play. Product names and trademarks belong to their respective owners.
+> Unofficial fan-made interface project. Not affiliated with, sponsored by, or endorsed by Tata Play. It does not include Tata Play proprietary software, branding assets, paid content, credentials, or streaming feeds.
 
-## Project goal
+## Included prototype
 
-Build a clean, TV-friendly entertainment experience with a responsive interface that works on televisions, desktops, tablets, and mobile browsers.
+- Responsive TV-style home screen with horizontal content rails.
+- Browse, search, category filtering, title details, and a local watchlist.
+- Keyboard / remote navigation: arrows move focus, Enter activates, Escape closes dialogs.
+- Provider shortcuts open official service websites.
+- Live TV demo panel and safe M3U placeholder.
+- Python standard-library API for catalogue and health endpoints.
+- Separate HTML, CSS, JavaScript, Python, C++, Kotlin, OpenAPI, and M3U files.
 
-The planned project structure keeps each technology in its own area instead of mixing languages:
+Sample titles are fictional. Poster images are remote sample artwork; replace them with assets you own or are licensed to use.
 
-- `web/` — HTML, CSS, and JavaScript user interface
-- `backend/` — Python service/API
-- `native/` — C++ components and experiments
-- `android/` — Kotlin/Android TV integration (planned)
-- `api/` — API contracts, examples, and integration notes
-- `playlists/` — M3U playlist examples for streams you are authorized to access
-- `docs/` — setup, architecture, and development notes
+## Project structure
 
-These are project goals, not a claim that all components are implemented yet.
+- `web/` — HTML, CSS, JavaScript interface
+- `backend/` — Python JSON API
+- `native/` — C++ sample utility
+- `android/` — Kotlin Android TV starter
+- `api/` — OpenAPI contract
+- `playlists/` — M3U template (no unauthorised streams)
+- `docs/` — architecture and roadmap
+- `scripts/` — local run helpers
 
-## Planned experience
+## Run the web interface
 
-- TV-first home screen with rows of entertainment categories
-- Search and title detail views
-- Watchlist and continue-watching interface
-- Remote-control and keyboard navigation
-- Responsive layouts for mobile and desktop
-- Clearly separated provider links and authorized playback integrations
+No package installation required:
 
-## Getting started
+```bash
+cd web
+python3 -m http.server 8080
+```
 
-The repository is currently at its starter stage. There is no runnable application or backend yet.
+Open `http://localhost:8080`.
 
-As implementation is added, setup instructions for each component will be documented here. Do not add private API keys, passwords, subscription credentials, or other secrets to the repository.
+## Run the Python API
 
-## Streaming and content
+```bash
+cd backend
+python3 server.py
+```
 
-This project does not include copyrighted movies, TV episodes, paid channel feeds, or subscription access. Connect only services and streams that you are authorized to use. Provider integrations may require official APIs, user sign-in, subscriptions, and compliance with each provider's terms.
+Endpoints:
+- `GET /health`
+- `GET /api/catalogue`
+- `GET /api/categories`
 
-## Development principles
+The frontend uses its own local sample catalogue at this stage; the API is a separate starter service.
 
-- Keep source files separated by language and responsibility.
-- Prefer open standards and documented APIs.
-- Never commit secrets; use environment variables and provide an `.env.example` when configuration is needed.
-- Keep the interface accessible and usable with a TV remote.
-- Document what is implemented and what remains planned.
+## C++ sample
 
-## Contributing
+```bash
+g++ -std=c++17 native/catalogue_cli.cpp -o catalogue_cli
+./catalogue_cli
+```
 
-Issues and pull requests are welcome. Please describe the change, include testing steps, and avoid submitting copyrighted media or unauthorized stream URLs.
+## Android starter
+
+Open `android/` in Android Studio with a compatible Android SDK. The Kotlin activity and Leanback launcher intent are a starting point, not a complete Android TV launcher or bootable OS.
+
+## Streaming and legal use
+
+No copyrighted films, TV episodes, paid channel feeds, DRM circumvention, or subscription access are bundled. Provider buttons are website shortcuts only. Add only streams you own or are authorised to use. Never commit API keys, passwords, or subscription credentials.
+
+## Limitations
+
+This is a functional UI prototype, not a copy of Tata Play's private software. Production authentication, payments, cloud sync, EPG, and live playback are not implemented.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

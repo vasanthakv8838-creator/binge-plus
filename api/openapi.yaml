@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Binge+ Demo API
+  version: 0.1.0
+  description: Local sample catalogue API; no streaming or account endpoints.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200': {description: API is healthy}
+  /api/catalogue:
+    get:
+      summary: Get sample catalogue
+      responses:
+        '200':
+          description: Catalogue items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: {type: array, items: {$ref: '#/components/schemas/Title'}}
+  /api/categories:
+    get:
+      summary: Get sample categories
+      responses:
+        '200': {description: Category names}
+components:
+  schemas:
+    Title:
+      type: object
+      required: [id, title, type, genre, year]
+      properties:
+        id: {type: string}
+        title: {type: string}
+        type: {type: string, enum: [Movie, Series]}
+        genre: {type: string}
+        year: {type: integer}

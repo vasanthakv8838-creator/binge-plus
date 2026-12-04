@@ -1,0 +1,5 @@
+#EXTM3U
+# Safe template only. No working channel stream is bundled.
+# Add only streams that you own or are authorised to use.
+#EXTINF:-1 tvg-id="demo-placeholder" group-title="Demo",Authorised Stream Placeholder
+# https://example.invalid/replace-with-your-authorised-stream.m3u8
